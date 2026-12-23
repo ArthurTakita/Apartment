@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escritório 3D — Simulador de Decoração</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="viewport-wrap">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- Top Floating Toolbar -->
+      <div class="hud-top">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <div class="room-switcher" id="room-switcher">
+            <button data-room="office" class="active">Escritório</button>
+            <button data-room="living">Sala de Estar</button>
+            <button data-room="bedroom">Quarto</button>
+          </div>
+          <span id="room-meta" class="meta">2,41 × 3,10 × 2,55 m • 7,47 m²</span>
+        </div>
+
+        <div class="btn-group" id="cam-presets"></div>
+
+        <div class="btn-group" id="history-controls">
+          <button id="btn-undo" disabled title="Desfazer última modificação (Ctrl+Z)">↶ Desfazer</button>
+          <button id="btn-redo" disabled title="Refazer modificação (Ctrl+Y)">↷ Refazer</button>
+          <button id="btn-compare" title="Alternar visualização Antes (Original) / Depois (Edição)">👁 Antes / Depois</button>
+          <button id="btn-restore-orig" title="Voltar o quarto para o estado original (pode desfazer com Ctrl+Z)">↺ Original</button>
+        </div>
+
+        <div class="btn-group">
+          <button id="btn-cutaway" class="active" title="Recortar paredes que bloqueiam a visão">Recorte Auto</button>
+          <button id="btn-door" class="active">Porta: Aberta</button>
+          <button id="btn-dims">Medidas</button>
+          <button id="btn-export" title="Exportar cena 3D em .glb">GLB</button>
+        </div>
+      </div>
+
+      <!-- Before / Original Preview Banner -->
+      <div id="compare-banner" class="compare-banner hidden">
+        <span>👁 Visualizando: <strong>Quarto Original (Antes)</strong> — suas alterações estão guardadas</span>
+        <button id="btn-exit-compare">Voltar para Edição (Depois)</button>
+      </div>
+
+      <!-- Bottom Selection & Controls Hint -->
+      <div class="hud-bottom">
+        <div id="selection-bar" class="selection-bar hidden">
+          <div class="sel-row">
+            <span id="sel-name" class="sel-title">Móvel</span>
+            <span id="sel-coords" class="sel-coords"></span>
+            <div class="sel-actions">
+              <button id="btn-rot-left" title="Girar -15°">↺ 15°</button>
+              <button id="btn-rot-90" title="Girar 90°">⟳ 90°</button>
+              <button id="btn-rot-right" title="Girar +15°">↻ 15°</button>
+              <button id="btn-hide-core" class="hidden" title="Ocultar este item original (você pode reexibir na aba Itens)">Ocultar</button>
+              <button id="btn-delete" class="danger hidden">Remover</button>
+              <button id="btn-deselect">✕</button>
+            </div>
+          </div>
+          <div id="sel-dims-row" class="sel-dims-row hidden"></div>
+          <div id="sel-style-row" class="sel-style-row hidden"></div>
+        </div>
+        <div class="hint-pill">
+          Clique num móvel e arraste para mover • Botão esquerdo gira câmera • Botão direito move câmera • Scroll dá zoom
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Inspector / Decoration Panel -->
+    <aside class="sidebar">
+      <div class="tabs">
+        <button class="tab active" data-tab="decor">Decorar</button>
+        <button class="tab" data-tab="finishes">Cores</button>
+        <button class="tab" data-tab="versions">Versões</button>
+        <button class="tab" data-tab="scene">Itens</button>
+      </div>
+
+      <!-- Tab: Add Furniture & Decor -->
+      <div class="tab-panel active" id="tab-decor">
+        <div class="section">
+          <h3>Adicionar móveis &amp; decoração</h3>
+          <p class="sub">Clique para inserir no cômodo e arraste para posicionar.</p>
+          <div class="catalog-grid" id="catalog-grid"></div>
+        </div>
+
+        <div class="section" id="desk-led-section">
+          <h3>Iluminação</h3>
+          <div class="chip-row" id="light-presets">
+            <button data-light="day" class="chip active">Dia</button>
+            <button data-light="sunset" class="chip">Entardecer</button>
+            <button data-light="night" class="chip">Noite + LED</button>
+          </div>
+          <div id="desk-led-wrap">
+            <label class="toggle-row">
+              <input type="checkbox" id="chk-led" />
+              <span>Fita LED atrás da mesa</span>
+            </label>
+            <div class="color-dots" id="led-colors">
+              <button data-color="#ff9b42" style="background:#ff9b42" class="active" title="Âmbar quente"></button>
+              <button data-color="#38bdf8" style="background:#38bdf8" title="Azul gelo"></button>
+              <button data-color="#a855f7" style="background:#a855f7" title="Roxo"></button>
+              <button data-color="#22c55e" style="background:#22c55e" title="Verde"></button>
+              <button data-color="#f43f5e" style="background:#f43f5e" title="Vermelho/Rosa"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Wall & Floor Finishes -->
+      <div class="tab-panel" id="tab-finishes">
+        <div class="section">
+          <h3>Cor geral das paredes</h3>
+          <div class="swatch-grid" id="wall-all-swatches"></div>
+        </div>
+
+        <div class="section">
+          <h3>Parede de destaque (individual)</h3>
+          <div class="chip-row" id="accent-wall-select"></div>
+          <div class="swatch-grid" id="wall-accent-swatches"></div>
+        </div>
+
+        <div class="section">
+          <h3>Piso</h3>
+          <div class="chip-row" id="floor-presets">
+            <button data-floor="tile-beige" class="chip active">Porcelanato Bege</button>
+            <button data-floor="wood-light" class="chip">Madeira Clara</button>
+            <button data-floor="wood-oak" class="chip">Carvalho</button>
+            <button data-floor="concrete" class="chip">Cimento Queimado</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Saved Versions & Baseline -->
+      <div class="tab-panel" id="tab-versions">
+        <div class="section">
+          <h3>Quarto original (protegido)</h3>
+          <div class="version-card original-card">
+            <div class="vc-head">
+              <strong>🔒 Quarto Atual (Original)</strong>
+              <span class="vc-badge">Base fixa</span>
+            </div>
+            <p class="vc-meta">Estado exato das fotos. Nunca é sobrescrito.</p>
+            <div class="vc-actions">
+              <button id="btn-ver-preview-orig" class="secondary">👁 Ver Antes/Depois</button>
+              <button id="btn-ver-restore-orig" class="secondary">↺ Restaurar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Salvar como nova versão</h3>
+          <p class="sub">Guarda móveis, posições, cores, piso e iluminação sem alterar o original.</p>
+          <div class="save-version-row">
+            <input id="input-version-name" type="text" placeholder="Ex: Parede Sálvia + Ripado" maxlength="40" />
+            <button id="btn-save-new-version" class="primary">+ Salvar</button>
+          </div>
+          <div id="active-version-pill" class="active-version-pill">Editando: <strong>Rascunho atual</strong></div>
+        </div>
+
+        <div class="section">
+          <h3>Minhas versões salvas (<span id="versions-count">0</span>)</h3>
+          <div id="versions-list" class="versions-list"></div>
+        </div>
+
+        <div class="section">
+          <h3>Backup de versões</h3>
+          <div class="vc-actions">
+            <button id="btn-export-versions" class="secondary">Exportar JSON</button>
+            <button id="btn-import-versions" class="secondary">Importar JSON</button>
+            <input id="file-import-versions" type="file" accept="application/json" style="display:none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Scene Items & Specs -->
+      <div class="tab-panel" id="tab-scene">
+        <div class="section">
+          <h3>Itens no cômodo</h3>
+          <div id="scene-list" class="scene-list"></div>
+        </div>
+
+        <div class="section specs-box">
+          <h3>Medidas reais aplicadas</h3>
+          <ul id="room-specs-list"></ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

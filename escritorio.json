@@ -1,0 +1,128 @@
+{
+  "name": "Escritório",
+  "units": "meters",
+  "dimensions": {
+    "wallToWall": {
+      "width": 2.41,
+      "length": 3.10,
+      "height": 2.55,
+      "areaM2": 7.47
+    },
+    "clearFloorBetweenBaseboards": {
+      "width": 2.39,
+      "length": 3.08,
+      "areaM2": 7.36
+    },
+    "baseboard": {
+      "depth": 0.01,
+      "height": 0.075,
+      "color": "#c9bfb0"
+    }
+  },
+  "finishes": {
+    "walls": "#f4f5f6",
+    "floor": "porcelanato-bege",
+    "windowFrame": "#b8bec4"
+  },
+  "walls": {
+    "north": {
+      "length": 2.41,
+      "openings": [
+        {
+          "type": "window",
+          "style": "veneziana-aluminio",
+          "offsetFromLeft": 0.45,
+          "width": 1.40,
+          "offsetFromRight": 0.56,
+          "sillHeight": 0.99,
+          "height": 1.18,
+          "topHeight": 2.17,
+          "headerHeight": 0.38
+        }
+      ]
+    },
+    "west": {
+      "length": 3.10,
+      "openings": []
+    },
+    "east": {
+      "length": 3.10,
+      "openings": [
+        {
+          "type": "door",
+          "offsetFromNorthWall": 2.25,
+          "offsetFromNorthBaseboard": 2.24,
+          "openingWidthWallToWall": 0.85,
+          "openingWidthClear": 0.84,
+          "height": 2.10,
+          "leafWidth": 0.74,
+          "hingeCorner": "south-east",
+          "swingDirection": "inward-to-south-wall"
+        }
+      ]
+    },
+    "south": {
+      "length": 2.41,
+      "freeLengthBetweenBaseboardAndDoor": 1.65
+    }
+  },
+  "furniture": [
+    {
+      "id": "desk-setup",
+      "name": "Mesa do PC + Setup",
+      "type": "desk_setup",
+      "dimensions": { "width": 1.50, "depth": 0.75, "height": 0.75 },
+      "wallGapBack": 0.05,
+      "position": { "x": 1.985, "z": 0.76 },
+      "rotationY": -1.5707963267948966,
+      "setup": {
+        "maxHeightFromFloor": 1.27,
+        "centerMonitor24": { "width": 0.54, "height": 0.32, "bottomAboveDesk": 0.20, "distanceFromBackWall": 0.32 },
+        "rightMonitor24": { "width": 0.54, "height": 0.32, "bottomAboveDesk": 0.20, "distanceFromBackWallNear": 0.32, "distanceFromBackWallFar": 0.68 },
+        "portableScreen15": { "width": 0.35, "height": 0.21, "belowCenterMonitor": true },
+        "laptop15": { "width": 0.36, "depth": 0.24, "bottomAboveDesk": 0.20, "side": "left", "articulatedArm": true }
+      }
+    },
+    {
+      "id": "gaveteiro-pc",
+      "name": "Gaveteiro + Gabinete Lian Li",
+      "type": "gaveteiro_pc",
+      "dimensions": { "width": 0.40, "depth": 0.51, "height": 0.43 },
+      "pcTower": { "width": 0.24, "depth": 0.45, "height": 0.485 },
+      "totalHeight": 0.915,
+      "position": { "x": 2.145, "z": 1.73 },
+      "rotationY": -1.5707963267948966
+    },
+    {
+      "id": "chair",
+      "name": "Cadeira Ergonômica",
+      "type": "office_chair",
+      "dimensions": { "width": 0.64, "depth": 0.64, "height": 1.24 },
+      "position": { "x": 1.24, "z": 0.80 },
+      "rotationY": -1.42
+    },
+    {
+      "id": "industrial-rack",
+      "name": "Estante Industrial + Bancada",
+      "type": "industrial_rack",
+      "dimensions": { "width": 2.58, "depth": 0.60, "height": 2.00 },
+      "structure": {
+        "pillars": 3,
+        "pillarWidth": 0.06,
+        "leftWorkbench": { "width": 1.20, "height": 0.76 },
+        "rightShelves": { "width": 1.20, "heights": [0.50, 1.00, 1.85] }
+      },
+      "position": { "x": 0.31, "z": 1.80 },
+      "rotationY": 1.5707963267948966
+    },
+    {
+      "id": "portable-ac",
+      "name": "Ar-Condicionado Portátil Philco + Tubo",
+      "type": "portable_ac",
+      "dimensions": { "width": 0.40, "depth": 0.28, "height": 0.71 },
+      "exhaustHose": { "diameter": 0.15, "connectsTo": "window-left" },
+      "position": { "x": 0.46, "z": 0.34 },
+      "rotationY": 0.0
+    }
+  ]
+}

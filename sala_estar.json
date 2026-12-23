@@ -1,0 +1,111 @@
+{
+  "name": "Sala de Estar",
+  "units": "meters",
+  "dimensions": {
+    "wallToWall": {
+      "totalWidth": 6.28,
+      "mainWidth": 4.50,
+      "rightWingWidth": 1.78,
+      "depth": 2.39,
+      "height": 2.55,
+      "mainAreaM2": 10.76
+    },
+    "clearFloorBetweenBaseboards": {
+      "totalWidth": 6.26,
+      "mainWidth": 4.49,
+      "rightWingWidth": 1.77,
+      "depth": 2.37
+    },
+    "baseboard": {
+      "depth": 0.01,
+      "height": 0.075,
+      "color": "#c9bfb0"
+    }
+  },
+  "walls": {
+    "north": {
+      "length": 6.28,
+      "openings": [
+        { "type": "entry_door", "xStart": 4.70, "width": 0.82, "height": 2.10 }
+      ]
+    },
+    "west": {
+      "length": 2.39,
+      "openings": [
+        {
+          "type": "double_sliding_glass_door",
+          "offsetFromNorth": 0.40,
+          "width": 1.59,
+          "offsetFromSouth": 0.40,
+          "sillHeight": 0.0,
+          "height": 2.15,
+          "curtain": "charcoal-grey"
+        }
+      ]
+    },
+    "southMain": {
+      "length": 4.50,
+      "segments": [
+        { "type": "wall", "width": 0.97 },
+        { "type": "opening", "width": 0.77 },
+        { "type": "wall", "width": 2.76 }
+      ]
+    },
+    "divider": {
+      "x": 4.50,
+      "fromSouth": 1.50,
+      "corridorOpeningToNorth": 0.89
+    },
+    "eastCorridor": {
+      "x": 6.28,
+      "topLength": 0.89,
+      "horizontalStubLeft": 0.71,
+      "passageWidth": 1.07
+    }
+  },
+  "furniture": [
+    {
+      "id": "lr-dining",
+      "name": "Mesa de Jantar (1,30×0,80m) + 3 Cadeiras",
+      "dimensions": { "length": 1.30, "width": 0.80, "height": 0.76 },
+      "position": { "x": 0.84, "z": 0.66 }
+    },
+    {
+      "id": "lr-sofa",
+      "name": "Sofá Azul Marinho (1,91×0,94m)",
+      "dimensions": { "length": 1.91, "depth": 0.94, "height": 0.86 },
+      "wallGapBack": 0.14,
+      "position": { "x": 3.505, "z": 1.78 }
+    },
+    {
+      "id": "lr-puff",
+      "name": "Puff Redondo Azul",
+      "dimensions": { "diameter": 0.38, "height": 0.42 },
+      "position": { "x": 4.14, "z": 1.10 }
+    },
+    {
+      "id": "lr-shelf-low",
+      "name": "Prateleira Inferior Sofá (60×20cm)",
+      "dimensions": { "width": 0.60, "depth": 0.20, "height": 0.025 },
+      "elevation": 1.11,
+      "distanceFromDivider": 0.44,
+      "position": { "x": 3.76, "y": 1.11, "z": 2.29 }
+    },
+    {
+      "id": "lr-shelf-high",
+      "name": "Prateleira Superior Sofá (60×20cm)",
+      "dimensions": { "width": 0.60, "depth": 0.20, "height": 0.025 },
+      "elevation": 1.39,
+      "distanceFromDivider": 0.84,
+      "position": { "x": 3.36, "y": 1.39, "z": 2.29 }
+    },
+    {
+      "id": "lr-gallery-8",
+      "name": "Galeria 8 Quadros A3 (33×45cm)",
+      "grid": { "cols": 4, "rows": 2, "frameW": 0.33, "frameH": 0.45, "gap": 0.025 },
+      "elevation": 0.97,
+      "distanceFromEastWall": 2.11,
+      "position": { "x": 3.4725, "y": 0.97, "z": 0.02 }
+    }
+  ]
+}

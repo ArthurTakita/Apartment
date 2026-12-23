@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+
+# Personal reference photos kept local only
+*.jpg
+*.jpeg
+*.png

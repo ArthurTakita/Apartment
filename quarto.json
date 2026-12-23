@@ -1,0 +1,97 @@
+{
+  "name": "Quarto",
+  "units": "meters",
+  "dimensions": {
+    "wallToWall": {
+      "width": 2.67,
+      "length": 3.10,
+      "height": 2.55,
+      "areaM2": 8.28
+    },
+    "clearFloorBetweenBaseboards": {
+      "width": 2.65,
+      "length": 3.08,
+      "areaM2": 8.16
+    },
+    "baseboard": {
+      "depth": 0.01,
+      "height": 0.075,
+      "color": "#c9bfb0"
+    }
+  },
+  "walls": {
+    "north": { "length": 2.67, "openings": [] },
+    "east": {
+      "length": 3.10,
+      "openings": [
+        {
+          "type": "window",
+          "style": "veneziana-aluminio",
+          "offsetFromNorth": 0.76,
+          "width": 1.40,
+          "offsetFromSouth": 0.94,
+          "sillHeight": 0.99,
+          "height": 1.18,
+          "topHeight": 2.17
+        }
+      ]
+    },
+    "west": {
+      "length": 3.10,
+      "openings": [
+        {
+          "type": "door",
+          "offsetFromNorthWall": 2.25,
+          "offsetFromNorthBaseboard": 2.24,
+          "openingWidthWallToWall": 0.85,
+          "openingWidthClear": 0.84,
+          "height": 2.10,
+          "leafWidth": 0.75,
+          "hingeCorner": "south-west",
+          "swingDirection": "inward-to-south-wall"
+        }
+      ]
+    },
+    "south": {
+      "length": 2.67,
+      "freeLengthBetweenDoorAndEastBaseboard": 1.90
+    }
+  },
+  "furniture": [
+    {
+      "id": "br-bed",
+      "name": "Cama Box (1,90×1,80×0,65m)",
+      "dimensions": { "length": 1.90, "width": 1.80, "height": 0.65 },
+      "position": { "x": 0.96, "z": 0.91 }
+    },
+    {
+      "id": "br-wardrobe",
+      "name": "Guarda-Roupa Espelhado (1,50×0,55×2,20m)",
+      "dimensions": { "width": 1.50, "depth": 0.55, "height": 2.20 },
+      "position": { "x": 1.91, "z": 2.815 }
+    },
+    {
+      "id": "br-step-shelf",
+      "name": "Estante Suspensa Industrial (1,50×0,29×0,72m)",
+      "dimensions": { "width": 1.50, "topWidth": 1.00, "depth": 0.29, "height": 0.72 },
+      "position": { "x": 0.155, "y": 1.46, "z": 0.76 }
+    },
+    {
+      "id": "br-posters-3",
+      "name": "3 Quadros A3 Parede (33×45cm)",
+      "position": { "x": 0.02, "y": 1.32, "z": 1.86 }
+    },
+    {
+      "id": "br-shoe-1",
+      "name": "Guarda-Sapato 1 (27×32×56cm)",
+      "dimensions": { "width": 0.27, "depth": 0.32, "height": 0.56 },
+      "position": { "x": 0.17, "z": 1.98 }
+    },
+    {
+      "id": "br-shoe-2",
+      "name": "Guarda-Sapato 2 (27×32×56cm)",
+      "dimensions": { "width": 0.27, "depth": 0.32, "height": 0.56 },
+      "position": { "x": 2.50, "z": 0.17 }
+    }
+  ]
+}
